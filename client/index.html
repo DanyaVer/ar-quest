@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Meta tags for theme color and PWA -->
+    <meta name="theme-color" content="#1a64d6" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+
+    <title>AR Quest</title>
+
+    <!-- <script type="module" src="/mindar-setup.js"></script> -->
+
+    <!-- load THREE and MindAR as ES modules from CDN and expose to window -->
+    <script type="module">
+      // three: use a module build
+      import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+      // mind-ar three build from CDN (image tracking + three)
+      import { MindARThree } from "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js";
+
+      // put them on window so React can grab them
+      window.THREE = THREE;
+      window.MindARThree = MindARThree;
+    </script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-compiler.prod.js"></script> -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "AR-Quest",
+  "short_name": "AR-Quest",
+  "description": "An application to create and play augmented reality quests.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a64d6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
