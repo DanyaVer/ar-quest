@@ -1,8 +1,10 @@
-import { Routes, Route } from 'react-router-dom';
-import { PageWrapper } from '../components/layout/PageWrapper';
-import { CreatorPage } from '../features/creator/CreatorPage';
-import { QuestLandingPage } from '../features/landing/QuestLandingPage';
-import { PlayerPage } from '../features/player/PlayerPage';
+import { Route, Routes } from "react-router-dom";
+import { PageWrapper } from "../components/layout/PageWrapper";
+import { ActiveSessionsPage } from "../features/admin/ActiveSessionsPage";
+import { CreatorPage } from "../features/creator/CreatorPage";
+import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { QuestLandingPage } from "../features/landing/QuestLandingPage";
+import { PlayerPage } from "../features/player/PlayerPage";
 
 const HomePage = () => (
   <div>
@@ -14,14 +16,17 @@ const HomePage = () => (
 export const AppRouter = () => {
   return (
     <Routes>
+      {/* Dashboard is now Home */}
       <Route
         path="/"
         element={
           <PageWrapper>
-            <HomePage />
+            <DashboardPage />
           </PageWrapper>
         }
       />
+
+      {/* Create Mode */}
       <Route
         path="/create"
         element={
@@ -30,6 +35,17 @@ export const AppRouter = () => {
           </PageWrapper>
         }
       />
+
+      {/* Edit Mode */}
+      <Route
+        path="/edit/:questId"
+        element={
+          <PageWrapper>
+            <CreatorPage />
+          </PageWrapper>
+        }
+      />
+
       <Route
         path="/quest/:questId"
         element={
@@ -38,7 +54,17 @@ export const AppRouter = () => {
           </PageWrapper>
         }
       />
+
       <Route path="/play/session/:sessionId" element={<PlayerPage />} />
+
+      <Route
+        path="/admin/sessions"
+        element={
+          <PageWrapper>
+            <ActiveSessionsPage />
+          </PageWrapper>
+        }
+      />
     </Routes>
   );
 };

@@ -1,19 +1,41 @@
-import React from 'react';
-import { QuestForm } from './components/QuestForm';
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { getQuestById, type IQuestData } from "../../api/questApi";
+import { Loader } from "../../components/ui/Loader";
+import { QuestForm } from "./components/QuestForm";
 
 const pageStyles: React.CSSProperties = {
-  maxWidth: '800px',
-  margin: '0 auto',
+  maxWidth: "800px",
+  margin: "0 auto",
 };
 
 export const CreatorPage = () => {
+  const { questId } = useParams<{ questId: string }>();
+  const [initialData, setInitialData] = useState<IQuestData | undefined>(
+    undefined
+  );
+  const [isLoading, setIsLoading] = useState(!!questId); // Loading if we have an ID
+
+  useEffect(() => {
+    if (questId) {
+      getQuestById(questId)
+        .then((data) => setInitialData(data))
+        .catch((err) => console.error(err))
+        .finally(() => setIsLoading(false));
+    }
+  }, [questId]);
+
+  if (isLoading) return <Loader />;
+
   return (
     <div style={pageStyles}>
-      <h1>Create a New Quest</h1>
-      <p style={{ marginBottom: '2rem' }}>
-        Fill in the details below to build your AR quest. Add steps, define triggers, and set up puzzles for your players.
+      <h1>{questId ? "Edit Quest" : "Create a New Quest"}</h1>
+      <p style={{ marginBottom: "2rem", color: "var(--text-muted)" }}>
+        {questId
+          ? "Modify existing steps and details."
+          : "Fill in the details below to build your AR quest."}
       </p>
-      <QuestForm />
+      <QuestForm initialData={initialData} />
     </div>
   );
 };

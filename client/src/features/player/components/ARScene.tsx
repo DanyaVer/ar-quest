@@ -9,8 +9,8 @@ const sceneContainerStyles: React.CSSProperties = {
   position: "absolute",
   top: 0,
   left: 0,
-  width: "100vw",
-  height: "100vh",
+  width: "100%",
+  height: "100%",
   zIndex: 0,
   pointerEvents: "none",
 };
@@ -20,6 +20,7 @@ interface ARSceneProps {
    * Public URL to the .mind file (e.g. "/targets/card.mind")
    */
   imageTargetSrc: string;
+  facingMode: "environment" | "user";
   /**
    * Called when MindAR recognizes target index 0.
    */
@@ -44,6 +45,7 @@ interface ARSceneProps {
  */
 export const ARScene: React.FC<ARSceneProps> = ({
   imageTargetSrc,
+  facingMode,
   onTargetFound,
   onTargetLost,
 }) => {
@@ -74,7 +76,7 @@ export const ARScene: React.FC<ARSceneProps> = ({
     if (!containerRef.current || !imageTargetSrc) return;
 
     // this can throw if index.html scripts didn't load
-    const { THREE, MindARThree } = getMindAR();
+    const { MindARThree } = getMindAR();
 
     // this flag lets us know if React unmounted while we were still starting
     let cancelled = false;
@@ -83,6 +85,13 @@ export const ARScene: React.FC<ARSceneProps> = ({
     const mindar = new MindARThree({
       container: containerRef.current,
       imageTargetSrc,
+      filterMinCF: 0.0001, // Reduce jitter
+      filterBeta: 0.001,
+      uiLoading: "no", // Turn off default loading UI
+      uiScanning: "no", // Turn off default scanning UI
+      videoConstraint: {
+        facingMode: facingMode,
+      },
     });
 
     mindarRef.current = mindar;
@@ -94,19 +103,8 @@ export const ARScene: React.FC<ARSceneProps> = ({
     const anchor = mindar.addAnchor(0);
 
     // forward events to the latest props
-    anchor.onTargetFound = () => {
-      foundCbRef.current?.();
-    };
-    anchor.onTargetLost = () => {
-      lostCbRef.current?.();
-    };
-
-    // (optional) add a helper cube so we can see something on success
-    const helperCube = new THREE.Mesh(
-      new THREE.BoxGeometry(0.4, 0.4, 0.4),
-      new THREE.MeshNormalMaterial()
-    );
-    anchor.group.add(helperCube);
+    anchor.onTargetFound = () => foundCbRef.current?.();
+    anchor.onTargetLost = () => lostCbRef.current?.();
 
     // start MindAR in an async IIFE so we can await
     (async () => {
@@ -136,32 +134,40 @@ export const ARScene: React.FC<ARSceneProps> = ({
       cancelled = true;
 
       const current = mindarRef.current;
-      if (!current) return;
+      if (current) {
+        // always stop the render loop first
+        current.renderer?.setAnimationLoop(null);
 
-      // always stop the render loop first
-      current.renderer?.setAnimationLoop(null);
+        // only stop the engine if it actually started
+        if (startedRef.current) {
+          current
+            .stop()
+            .catch((err: any) =>
+              console.warn("MindAR stop failed (probably half-started):", err)
+            );
+        }
 
-      // only stop the engine if it actually started
-      if (startedRef.current) {
-        current
-          .stop()
-          .catch((err: any) =>
-            console.warn("MindAR stop failed (probably half-started):", err)
-          );
+        // release GL resources
+        current.renderer?.dispose?.();
       }
 
-      // release GL resources
-      current.renderer?.dispose?.();
+      // Force removal of the video element if MindAR left it behind
+      const video = containerRef.current?.querySelector("video");
+      if (video && video.srcObject) {
+        const stream = video.srcObject as MediaStream;
+        stream.getTracks().forEach((track) => track.stop());
+        video.srcObject = null;
+        video.remove();
+      }
 
       // reset refs
       mindarRef.current = null;
       startedRef.current = false;
     };
 
-    // IMPORTANT:
     // we only depend on the target source here.
     // callback changes are handled via refs above, so we don't re-init MindAR
-  }, [imageTargetSrc]);
+  }, [imageTargetSrc, facingMode]);
 
   return <div ref={containerRef} style={sceneContainerStyles} />;
 };

@@ -103,3 +103,37 @@ export const updateSessionProgress = async (req: Request, res: Response) => {
       .json({ message: "Server error while updating session progress." });
   }
 };
+
+/**
+ * Retrieves all active sessions, populated with Quest info.
+ * @route GET /api/sessions
+ */
+export const getAllSessions = async (req: Request, res: Response) => {
+  try {
+    const sessions = await Session.find()
+      .populate("questId", "title steps") // Get title and steps count
+      .sort({ updatedAt: -1 }); // Newest active first
+    res.status(200).json(sessions);
+  } catch (error) {
+    console.error("Error fetching sessions:", error);
+    res.status(500).json({ message: "Server error fetching sessions." });
+  }
+};
+
+/**
+ * Deletes a session.
+ * @route DELETE /api/sessions/:sessionId
+ */
+export const deleteSession = async (req: Request, res: Response) => {
+  try {
+    const { sessionId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(sessionId)) {
+      return res.status(400).json({ message: "Invalid session ID." });
+    }
+    await Session.findByIdAndDelete(sessionId);
+    res.status(200).json({ message: "Session deleted." });
+  } catch (error) {
+    console.error("Error deleting session:", error);
+    res.status(500).json({ message: "Server error deleting session." });
+  }
+};

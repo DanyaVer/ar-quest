@@ -10,6 +10,9 @@ import { socketHandler } from "./sockets/socketHandler";
 // Load environment variables
 dotenv.config();
 
+// Get the allowed origin from env vars, fallback to localhost for dev
+const CLIENT_ORIGIN = process.env.CLIENT_URL || "http://localhost:5173";
+
 // Connect to database
 connectDB();
 
@@ -17,7 +20,13 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 // Middleware
-app.use(cors()); // Enable Cross-Origin Resource Sharing
+app.use(
+  cors({
+    origin: [CLIENT_ORIGIN, "http://localhost:5173"], // Allow prod and local
+    credentials: true,
+  })
+);
+
 app.use(express.json({ limit: "10mb" })); // Increase payload limit for quest data
 app.use(express.urlencoded({ extended: true }));
 
@@ -25,7 +34,7 @@ app.use(express.urlencoded({ extended: true }));
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: ["http://localhost:5173"], // Allow our client's origin
+    origin: [CLIENT_ORIGIN, "http://localhost:5173"], // Allow our client's origin
     methods: ["GET", "POST"],
   },
 });

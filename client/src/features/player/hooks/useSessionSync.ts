@@ -1,10 +1,7 @@
 import { useEffect, useRef } from "react";
 import { io, Socket } from "socket.io-client";
+import { API_URL } from "../../../api/config";
 import type { ISessionData } from "../../../api/sessionApi";
-
-// The URL of our backend server. In development, it's localhost:5001.
-// In production, this would be your deployed server's URL.
-const SERVER_URL = "http://localhost:5001";
 
 /**
  * A custom hook to manage a WebSocket connection for a specific game session.
@@ -25,7 +22,7 @@ export const useSessionSync = (
     }
 
     // Connect to the WebSocket server
-    const socket = io(SERVER_URL);
+    const socket = io(API_URL);
     socketRef.current = socket;
 
     // --- 1. Event Emitters (Client -> Server) ---

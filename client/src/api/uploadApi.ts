@@ -1,4 +1,5 @@
 import axios from "axios";
+import api from "./axiosInstance";
 
 // Interface for the signature response from our backend
 interface SignatureResponse {
@@ -19,9 +20,7 @@ interface CloudinaryUploadResponse {
  */
 export const getUploadSignature = async (): Promise<SignatureResponse> => {
   try {
-    const response = await axios.get<SignatureResponse>(
-      "/api/uploads/signature"
-    );
+    const response = await api.get<SignatureResponse>("/api/uploads/signature");
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
@@ -42,13 +41,12 @@ export const getUploadSignature = async (): Promise<SignatureResponse> => {
  * @returns The secure URL of the uploaded file.
  */
 export const uploadToCloudinary = async (
-  compiledData: ArrayBuffer,
+  file: File,
   signatureData: SignatureResponse
 ): Promise<string> => {
   const formData = new FormData();
-  const fileBlob = new Blob([compiledData]);
 
-  formData.append("file", fileBlob, "target.mind"); // Cloudinary requires a filename
+  formData.append("file", file);
   formData.append("api_key", signatureData.apiKey);
   formData.append("timestamp", String(signatureData.timestamp));
   formData.append("signature", signatureData.signature);
@@ -59,7 +57,7 @@ export const uploadToCloudinary = async (
   const uploadUrl = `https://api.cloudinary.com/v1_1/${signatureData.cloudName}/raw/upload`;
 
   try {
-    const response = await axios.post<CloudinaryUploadResponse>(
+    const response = await api.post<CloudinaryUploadResponse>(
       uploadUrl,
       formData
     );

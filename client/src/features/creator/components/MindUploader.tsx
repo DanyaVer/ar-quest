@@ -1,15 +1,13 @@
+import { AlertCircle, FileCheck, UploadCloud } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { getUploadSignature, uploadToCloudinary } from "../../../api/uploadApi";
 import { Button } from "../../../components/ui/Button";
 import { Loader } from "../../../components/ui/Loader";
-import { compileMindTarget } from "../../../lib/compileMindTarget";
 
 // Define the possible states for the uploader
 export type UploadState =
   | { status: "idle" }
-  | { status: "previewing"; file: File; imageSrc: string }
-  | { status: "compiling"; imageSrc: string }
-  | { status: "uploading"; imageSrc: string }
+  | { status: "uploading"; fileName: string }
   | { status: "success"; fileName: string; fileUrl: string }
   | { status: "error"; message: string };
 
@@ -22,7 +20,7 @@ const uploaderContainerStyles: React.CSSProperties = {
   textAlign: "center",
   backgroundColor: "#2a2a2a",
   cursor: "pointer",
-  minHeight: "100px",
+  minHeight: "120px",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
@@ -32,11 +30,11 @@ const uploaderContainerStyles: React.CSSProperties = {
   transition: "border-color 0.2s, background-color 0.2s",
 };
 
-const imagePreviewStyles: React.CSSProperties = {
-  maxWidth: "100%",
-  maxHeight: "150px",
-  borderRadius: "4px",
-  marginBottom: "1rem",
+const linkStyles: React.CSSProperties = {
+  color: "#1a64d6",
+  textDecoration: "underline",
+  cursor: "pointer",
+  fontSize: "0.9rem",
 };
 
 const successCheckStyles: React.CSSProperties = {
@@ -49,35 +47,33 @@ const errorTextStyles: React.CSSProperties = {
   color: "#dc3545",
 };
 
+const fileNameStyles: React.CSSProperties = {
+  color: "#fff",
+  fontWeight: 500,
+  wordBreak: "break-all",
+};
+
 interface ImageUploaderProps {
   initialUrl: string | null;
   onUploadComplete: (url: string) => void;
 }
 
-// --- COMPONENT ---
-export const ImageUploader = ({
+export const MindUploader = ({
   initialUrl,
   onUploadComplete,
 }: ImageUploaderProps) => {
-  // We will manage this state properly in the next step.
-  // For now, we can manually change it to test the UI for each state.
-  const [mockState, setMockState] = useState<UploadState>({ status: "idle" });
-  // const mockState: UploadState = { status: 'previewing', file: new File([], "preview.jpg") };
-  // const mockState: UploadState = { status: 'compiling', file: new File([], "compiling.jpg") };
-  // const mockState: UploadState = { status: 'uploading', file: new File([], "uploading.jpg") };
-  // const mockState: UploadState = { status: 'success', fileName: 'campus-statue.jpg', fileUrl: 'http://...' };
-  // const mockState: UploadState = { status: 'error', message: 'Image must be under 5MB.' };
-
   const [state, setState] = useState<UploadState>({ status: "idle" });
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Set initial state if a URL is already present (e.g., when editing a quest)
+  // Set initial state if a URL is already present
   useEffect(() => {
     if (initialUrl) {
+      // If we have a URL but no filename, we just show "Existing Target"
+      const guessedName = initialUrl.split("/").pop() || "Existing Target";
       setState({
         status: "success",
-        fileName: "Existing Target",
+        fileName: guessedName,
         fileUrl: initialUrl,
       });
     }
@@ -90,36 +86,26 @@ export const ImageUploader = ({
 
   const handleProcessFile = useCallback(
     async (file: File) => {
-      // 1. Validate file
-      if (!["image/jpeg", "image/png"].includes(file.type)) {
-        setState({ status: "error", message: "File must be a JPG or PNG." });
+      // 1. Validate extension (MIME types for .mind are often empty or generic)
+      if (!file.name.toLowerCase().endsWith(".mind")) {
+        setState({ status: "error", message: "File must be a .mind file." });
         return;
       }
 
-      const imageSrc = URL.createObjectURL(file);
-      setState({ status: "compiling", imageSrc });
-
       try {
-        // 2. Compile the image
-        const image = new Image();
-        image.src = imageSrc;
-        await new Promise((resolve) => {
-          image.onload = resolve;
-        });
-        const compiledData = await compileMindTarget(image);
+        // 2. Upload directly
+        setState({ status: "uploading", fileName: file.name });
 
-        // 3. Get signature and upload
-        setState({ status: "uploading", imageSrc });
         const signatureData = await getUploadSignature();
-        const secureUrl = await uploadToCloudinary(compiledData, signatureData);
+        const secureUrl = await uploadToCloudinary(file, signatureData);
 
-        // 4. Success!
+        // 3. Success
         setState({
           status: "success",
           fileName: file.name,
           fileUrl: secureUrl,
         });
-        onUploadComplete(secureUrl); // Pass the new URL to the parent component
+        onUploadComplete(secureUrl);
       } catch (err) {
         setState({ status: "error", message: (err as Error).message });
       }
@@ -133,6 +119,7 @@ export const ImageUploader = ({
     }
   };
 
+  // Drag and Drop handlers
   const onDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(true);
@@ -149,7 +136,7 @@ export const ImageUploader = ({
     }
   };
 
-  const dynamicUploaderStyles: React.CSSProperties = {
+  const dynamicStyles: React.CSSProperties = {
     ...uploaderContainerStyles,
     borderColor: isDragging ? "#1a64d6" : "#444",
     backgroundColor: isDragging ? "#2c3e50" : "#2a2a2a",
@@ -160,32 +147,48 @@ export const ImageUploader = ({
       case "idle":
         return (
           <>
-            <p>Click or drag to upload Target Image</p>
-            <small>(JPG or PNG, high contrast recommended)</small>
+            <UploadCloud size={48} style={{ marginBottom: "10px" }} />
+            <p style={{ margin: 0 }}>
+              Click or drag to upload Targe (<strong>.mind</strong> file)
+            </p>
+
+            <div
+              style={{ marginTop: "0.5rem", zIndex: 2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span style={{ fontSize: "0.85rem" }}>Don't have one? </span>
+              <a
+                href="https://hiukim.github.io/mind-ar-js-doc/tools/compile/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={linkStyles}
+              >
+                Open Compiler Tool ↗
+              </a>
+            </div>
           </>
         );
-      case "compiling":
+
       case "uploading":
         return (
           <>
-            <img
-              src={state.imageSrc}
-              alt="Preview"
-              style={imagePreviewStyles}
-            />
             <Loader />
             <p>
-              {state.status === "compiling"
-                ? "Compiling AR target..."
-                : "Uploading to cloud..."}
+              Uploading <strong>{state.fileName}</strong>...
             </p>
           </>
         );
+
       case "success":
         return (
           <>
-            <p style={successCheckStyles}>✓ Upload Complete</p>
-            <p style={{ wordBreak: "break-all" }}>{state.fileName}</p>
+            <FileCheck
+              size={48}
+              color="var(--success)"
+              style={{ marginBottom: "10px" }}
+            />
+            <p style={successCheckStyles}>✓ Ready</p>
+            <p style={fileNameStyles}>{state.fileName}</p>
             <Button
               variant="secondary"
               onClick={(e) => {
@@ -193,13 +196,19 @@ export const ImageUploader = ({
                 handleReset();
               }}
             >
-              Replace Image
+              Replace File
             </Button>
           </>
         );
+
       case "error":
         return (
           <>
+            <AlertCircle
+              size={48}
+              color="var(--danger)"
+              style={{ marginBottom: "10px" }}
+            />
             <p style={errorTextStyles}>Upload Failed</p>
             <small style={errorTextStyles}>{state.message}</small>
             <Button
@@ -214,6 +223,7 @@ export const ImageUploader = ({
             </Button>
           </>
         );
+
       default:
         return null;
     }
@@ -221,7 +231,7 @@ export const ImageUploader = ({
 
   return (
     <div
-      style={dynamicUploaderStyles}
+      style={dynamicStyles}
       onClick={() => inputRef.current?.click()}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -230,7 +240,7 @@ export const ImageUploader = ({
       <input
         ref={inputRef}
         type="file"
-        accept="image/png, image/jpeg"
+        accept=".mind" // Enforce acceptance in system dialog
         style={{ display: "none" }}
         onChange={onFileSelected}
       />
