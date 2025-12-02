@@ -220,11 +220,11 @@ export const StepEditor = ({
       </fieldset>
 
       <fieldset style={fieldsetStyles}>
-        <label style={labelStyles}>Step Type</label>
+        <label style={labelStyles}>Step Task Type</label>
         <select
           name="task.type"
           value={step.task.type}
-          onChange={handleInputChange}
+          onChange={handleTaskTypeChange}
           style={selectStyles}
         >
           <option value="wordlock">🧩 Wordlock (Single Answer)</option>
