@@ -140,11 +140,7 @@ export const ARScene: React.FC<ARSceneProps> = ({
 
         // only stop the engine if it actually started
         if (startedRef.current) {
-          current
-            .stop()
-            .catch((err: any) =>
-              console.warn("MindAR stop failed (probably half-started):", err)
-            );
+          current.stop();
         }
 
         // release GL resources

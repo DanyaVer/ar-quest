@@ -1,4 +1,4 @@
-import { Edit, Play, Plus, QrCode, Settings, Trash2 } from "lucide-react";
+import { Edit, Play, Plus, Settings, Trash2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteQuest, getAllQuests } from "../../api/questApi";
@@ -9,12 +9,12 @@ import { useApi } from "../../hooks/useApi";
 const containerStyles: React.CSSProperties = {
   maxWidth: "1000px",
   margin: "0 auto",
-  padding: "2rem",
+  padding: "2rem 1rem",
 };
 
 const gridStyles: React.CSSProperties = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
   gap: "1.5rem",
   marginTop: "2rem",
 };
@@ -23,20 +23,20 @@ const cardStyles: React.CSSProperties = {
   backgroundColor: "var(--bg-surface)",
   border: "1px solid var(--accent-soft)",
   borderRadius: "12px",
-  padding: "1.5rem",
+  padding: "1.1rem",
   display: "flex",
   flexDirection: "column",
+  rowGap: "0.4rem",
   transition: "transform 0.2s, border-color 0.2s",
 };
 
 const actionRowStyles: React.CSSProperties = {
-  backgroundColor: "var(--bg-surface)",
-  border: "1px solid var(--accent-soft)",
-  borderRadius: "12px",
-  padding: "1.5rem",
+  marginTop: "0.6rem",
+  paddingTop: "0.6rem",
+  borderTop: "1px solid var(--accent-soft)",
   display: "flex",
-  flexDirection: "column",
-  transition: "transform 0.2s, border-color 0.2s",
+  alignItems: "center",
+  gap: "0.4rem",
 };
 
 export const DashboardPage = () => {
@@ -76,6 +76,8 @@ export const DashboardPage = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.75rem 1rem",
         }}
       >
         <div>
@@ -84,14 +86,24 @@ export const DashboardPage = () => {
             Manage your AR adventures
           </p>
         </div>
-        <Link to="/admin/sessions">
-          <Button variant="secondary" icon={<Settings size={18} />}>
-            Admin
-          </Button>
-        </Link>
-        <Link to="/create">
-          <Button icon={<Plus size={18} />}>New Quest</Button>
-        </Link>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "0.5rem",
+            flexWrap: "wrap",
+            marginLeft: "auto",
+          }}
+        >
+          <Link to="/admin/sessions">
+            <Button variant="secondary" icon={<Settings size={18} />}>
+              Admin
+            </Button>
+          </Link>
+          <Link to="/create">
+            <Button icon={<Plus size={18} />}>New Quest</Button>
+          </Link>
+        </div>
       </div>
 
       {quests && quests.length === 0 ? (
@@ -137,25 +149,26 @@ export const DashboardPage = () => {
                 style={{
                   fontSize: "0.8rem",
                   color: "var(--text-muted)",
-                  marginTop: "1rem",
+                  marginTop: "0.5rem",
                 }}
               >
                 {quest.steps.length} Steps •{" "}
-                {new Date(quest.createdAt).toLocaleDateString()}
+                {new Date(quest.createdAt).toLocaleDateString()} • ID:{" "}
+                {quest._id.slice(-6)}
               </div>
 
               <div style={actionRowStyles}>
                 {/* Play / Landing */}
                 <Button
                   variant="ghost"
-                  style={{ padding: "8px" }}
+                  style={{ padding: "6px" }}
                   title="Play / Share"
                   onClick={() => navigate(`/quest/${quest._id}`)}
                   icon={<Play size={18} color="var(--primary)" />}
                 />
 
                 {/* QR Code (Placeholder for now) */}
-                <Button
+                {/* <Button
                   variant="ghost"
                   style={{ padding: "8px" }}
                   title="QR Code"
@@ -163,14 +176,14 @@ export const DashboardPage = () => {
                   onClick={() =>
                     alert("QR Code generation coming in Phase 11!")
                   }
-                />
+                /> */}
 
                 <div style={{ flex: 1 }} />
 
                 {/* Edit */}
                 <Button
                   variant="ghost"
-                  style={{ padding: "8px" }}
+                  style={{ padding: "6px" }}
                   title="Edit"
                   onClick={() => navigate(`/edit/${quest._id}`)}
                   icon={<Edit size={18} />}
@@ -179,7 +192,7 @@ export const DashboardPage = () => {
                 {/* Delete */}
                 <Button
                   variant="ghost"
-                  style={{ padding: "8px", color: "var(--danger)" }}
+                  style={{ padding: "6px", color: "var(--danger)" }}
                   title="Delete"
                   onClick={(e) => handleDelete(quest._id, e)}
                   icon={

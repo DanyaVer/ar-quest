@@ -31,6 +31,7 @@ export const Button = ({
   style,
   onMouseEnter,
   onMouseLeave,
+  type,
   ...props
 }: ButtonProps) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -76,6 +77,7 @@ export const Button = ({
 
   return (
     <button
+      type={type ?? "button"}
       style={{ ...baseStyles, ...variantStyles, ...style }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}

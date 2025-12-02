@@ -11,7 +11,7 @@ const wrapperStyles: React.CSSProperties = {
 
 const mainStyles: React.CSSProperties = {
   flex: 1,
-  padding: "2rem",
+  padding: "2rem 1rem",
 };
 
 interface PageWrapperProps {
