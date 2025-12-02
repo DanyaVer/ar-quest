@@ -405,7 +405,7 @@ export const PlayerPage = () => {
   };
 
   const handleTargetLost = () => {
-    setIsTargetVisible(false);
+    // setIsTargetVisible(false);
   };
 
   // Allow user to manually go back to scanning if they want
