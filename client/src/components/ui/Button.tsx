@@ -1,4 +1,8 @@
-import React, { type ButtonHTMLAttributes } from "react";
+import React, {
+  useState,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+} from "react";
 
 const baseStyles: React.CSSProperties = {
   padding: "10px 20px",
@@ -25,16 +29,29 @@ export const Button = ({
   icon,
   children,
   style,
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: ButtonProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+
   let variantStyles: React.CSSProperties = {};
 
   switch (variant) {
     case "primary":
-      variantStyles = { backgroundColor: "var(--primary)", color: "white" };
+      variantStyles = {
+        backgroundColor: isHovered ? "var(--primary-hover)" : "var(--primary)",
+        color: "white",
+      };
       break;
     case "secondary":
-      variantStyles = { backgroundColor: "var(--secondary)", color: "white" };
+      variantStyles = {
+        backgroundColor: isHovered
+          ? "var(--secondary-hover)"
+          : "var(--secondary)",
+        color: "white",
+      };
+
       break;
     case "danger":
       variantStyles = { backgroundColor: "var(--danger)", color: "white" };
@@ -47,8 +64,23 @@ export const Button = ({
       break;
   }
 
+  const handleMouseEnter = (e: MouseEvent<HTMLButtonElement>) => {
+    setIsHovered(true);
+    onMouseEnter?.(e);
+  };
+
+  const handleMouseLeave = (e: MouseEvent<HTMLButtonElement>) => {
+    setIsHovered(false);
+    onMouseLeave?.(e);
+  };
+
   return (
-    <button style={{ ...baseStyles, ...variantStyles, ...style }} {...props}>
+    <button
+      style={{ ...baseStyles, ...variantStyles, ...style }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      {...props}
+    >
       {icon && <span style={{ display: "flex" }}>{icon}</span>}
       {children}
     </button>

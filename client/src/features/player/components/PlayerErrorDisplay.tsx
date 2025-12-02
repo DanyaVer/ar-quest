@@ -19,7 +19,7 @@ export const PlayerErrorDisplay = ({
         textAlign: "center",
       }}
     >
-      <h2 style={{ color: "#dc3545" }}>An Error Occurred</h2>
+      <h2 style={{ color: "var(--danger)" }}>An Error Occurred</h2>
       <p style={errorStyles}>{error}</p>
       <p>
         Your game session could not be loaded. Please check the link or try

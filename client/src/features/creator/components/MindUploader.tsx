@@ -15,10 +15,10 @@ export type UploadState =
 const uploaderContainerStyles: React.CSSProperties = {
   position: "relative",
   padding: "20px",
-  border: "2px dashed #444",
+  border: "2px dashed var(--accent-soft)",
   borderRadius: "8px",
   textAlign: "center",
-  backgroundColor: "#2a2a2a",
+  backgroundColor: "var(--bg-panel)",
   cursor: "pointer",
   minHeight: "120px",
   display: "flex",
@@ -26,29 +26,29 @@ const uploaderContainerStyles: React.CSSProperties = {
   alignItems: "center",
   flexDirection: "column",
   gap: "0.5rem",
-  color: "#aaa",
+  color: "var(--text-muted)",
   transition: "border-color 0.2s, background-color 0.2s",
 };
 
 const linkStyles: React.CSSProperties = {
-  color: "#1a64d6",
+  color: "var(--primary)",
   textDecoration: "underline",
   cursor: "pointer",
   fontSize: "0.9rem",
 };
 
 const successCheckStyles: React.CSSProperties = {
-  color: "#28a745",
+  color: "var(--success)",
   fontSize: "1.5rem",
   fontWeight: "bold",
 };
 
 const errorTextStyles: React.CSSProperties = {
-  color: "#dc3545",
+  color: "var(--danger)",
 };
 
 const fileNameStyles: React.CSSProperties = {
-  color: "#fff",
+  color: "var(--text-main)",
   fontWeight: 500,
   wordBreak: "break-all",
 };
@@ -138,8 +138,8 @@ export const MindUploader = ({
 
   const dynamicStyles: React.CSSProperties = {
     ...uploaderContainerStyles,
-    borderColor: isDragging ? "#1a64d6" : "#444",
-    backgroundColor: isDragging ? "#2c3e50" : "#2a2a2a",
+    borderColor: isDragging ? "var(--primary)" : "var(--accent-soft)",
+    backgroundColor: isDragging ? "var(--bg-surface)" : "var(--bg-panel)",
   };
 
   const renderContent = () => {

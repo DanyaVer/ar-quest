@@ -30,7 +30,7 @@ const playerPageStyles: React.CSSProperties = {
   width: "100%",
   height: "100dvh", // Use dynamic viewport height
   overflow: "hidden",
-  backgroundColor: "#000",
+  backgroundColor: "var(--bg-dark)",
   zIndex: 0,
 };
 
@@ -83,32 +83,32 @@ const iconButtonStyles: React.CSSProperties = {
   backdropFilter: "blur(4px)",
 };
 
-const statusIndicatorStyles: React.CSSProperties = {
-  position: "absolute",
-  bottom: "30px", // Moved to bottom for better mobile reachability
-  left: "50%",
-  transform: "translateX(-50%)",
-  width: "90%",
-  maxWidth: "400px",
-  textAlign: "center",
-  color: "white",
-  backgroundColor: "rgba(0,0,0,0.6)",
-  padding: "15px",
-  borderRadius: "12px",
-  fontSize: "1rem",
-  fontWeight: "bold",
-  border: "2px solid white",
-  transition: "background-color 0.3s, border-color 0.3s",
-  backdropFilter: "blur(4px)",
-  ...interactiveElementStyle,
-};
+// const statusIndicatorStyles: React.CSSProperties = {
+//   position: "absolute",
+//   bottom: "30px", // Moved to bottom for better mobile reachability
+//   left: "50%",
+//   transform: "translateX(-50%)",
+//   width: "90%",
+//   maxWidth: "400px",
+//   textAlign: "center",
+//   color: "white",
+//   backgroundColor: "rgba(0,0,0,0.6)",
+//   padding: "15px",
+//   borderRadius: "12px",
+//   fontSize: "1rem",
+//   fontWeight: "bold",
+//   border: "2px solid white",
+//   transition: "background-color 0.3s, border-color 0.3s",
+//   backdropFilter: "blur(4px)",
+//   ...interactiveElementStyle,
+// };
 
 const errorStyles: React.CSSProperties = {
-  color: "#dc3545",
-  backgroundColor: "rgba(220, 53, 69, 0.1)",
+  color: "var(--danger)",
+  backgroundColor: "rgba(216, 106, 123, 0.1)",
   padding: "1rem",
   borderRadius: "8px",
-  border: "1px solid #dc3545",
+  border: "1px solid var(--danger)",
   maxWidth: "90%",
   margin: "2rem auto",
 };
@@ -144,18 +144,21 @@ const RewardOverlay: React.FC<RewardOverlayProps> = ({
   >
     {/* Dynamic Title */}
     <h1
-      style={{ color: isStory ? "#1a64d6" : "#28a745", marginBottom: "1rem" }}
+      style={{
+        color: isStory ? "var(--primary)" : "var(--success)",
+        marginBottom: "1rem",
+      }}
     >
       {isStory ? "Story Unlocked" : "Correct!"}
     </h1>
 
     <div
       style={{
-        background: "#1a1a1a",
+        background: "var(--bg-panel)",
         padding: "1.5rem",
         borderRadius: "12px",
         marginBottom: "2rem",
-        border: "1px solid #444",
+        border: "1px solid var(--accent-soft)",
         width: "100%",
         maxWidth: "500px",
         maxHeight: "50vh", // Prevent overflow for long stories
@@ -165,7 +168,7 @@ const RewardOverlay: React.FC<RewardOverlayProps> = ({
       <h3
         style={{
           marginTop: 0,
-          color: "#aaa",
+          color: "var(--text-muted)",
           fontSize: "0.9rem",
           textTransform: "uppercase",
         }}
@@ -190,6 +193,12 @@ const triggerHaptic = (pattern: number | number[]) => {
     navigator.vibrate(pattern);
   }
 };
+
+// Helper: localStorage key for "this game has started on this device"
+const GAME_STARTED_KEY_PREFIX = "player_game_started_";
+
+const getGameStartedKey = (sessionId?: string | null) =>
+  `${GAME_STARTED_KEY_PREFIX}${sessionId ?? "unknown"}`;
 
 export const PlayerPage = () => {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -224,6 +233,31 @@ export const PlayerPage = () => {
     quest && session && session.currentStep > quest.steps.length;
 
   // --- LOGIC ---
+
+  // Restore "started" flag from localStorage for this specific game
+  useEffect(() => {
+    if (!sessionId) return;
+    try {
+      const key = getGameStartedKey(sessionId);
+      const stored = localStorage.getItem(key);
+      if (stored === "true") {
+        setHasStarted(true);
+      }
+    } catch {
+      // ignore localStorage errors (Safari private mode etc.)
+    }
+  }, [sessionId]);
+
+  const handleStartGame = () => {
+    setHasStarted(true);
+    if (!sessionId) return;
+    try {
+      const key = getGameStartedKey(sessionId);
+      localStorage.setItem(key, "true");
+    } catch {
+      // ignore localStorage errors
+    }
+  };
 
   // --- WebSocket Integration ---
   const handleRemoteProgressUpdate = useCallback(
@@ -407,7 +441,7 @@ export const PlayerPage = () => {
       <PlayerStartScreen
         title={quest.settings?.introTitle || quest.title}
         description={quest.settings?.introDescription || quest.description}
-        onStart={() => setHasStarted(true)}
+        onStart={handleStartGame}
       />
     );
   }
@@ -434,9 +468,9 @@ export const PlayerPage = () => {
     );
   }
 
-  const indicatorText = isTargetVisible
-    ? "Target Detected!"
-    : `Find Step ${session.currentStep} Target`;
+  // const indicatorText = isTargetVisible
+  //   ? "Target Detected!"
+  //   : `Find Step ${session.currentStep} Target`;
 
   return (
     <div style={playerPageStyles}>
@@ -544,8 +578,8 @@ export const PlayerPage = () => {
                 onClick={handleManualRescan}
                 style={{
                   background: "rgba(0,0,0,0.7)",
-                  color: "#ccc",
-                  border: "1px solid #555",
+                  color: "var(--text-muted)",
+                  border: "1px solid var(--accent-soft)",
                   padding: "5px 10px",
                   borderRadius: "15px",
                   cursor: "pointer",

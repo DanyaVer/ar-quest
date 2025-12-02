@@ -41,7 +41,7 @@ const labelStyles: React.CSSProperties = {
 
 export const ARReticle = ({ status, label }: ARReticleProps) => {
   const isDetected = status === "detected";
-  const color = isDetected ? "#28a745" : "rgba(255, 255, 255, 0.8)";
+  const color = isDetected ? "var(--success)" : "rgba(255, 255, 255, 0.8)";
 
   // When detected, shrink slightly and thicken border
   const containerTransform = isDetected
@@ -112,16 +112,21 @@ export const ARReticle = ({ status, label }: ARReticleProps) => {
             left: "50%",
             width: "4px",
             height: "4px",
-            background: "white",
+            background: "var(--accent-soft)",
             borderRadius: "50%",
             transform: "translate(-50%, -50%)",
-            opacity: 0.5,
+            opacity: 0.7,
           }}
         />
       )}
 
       {/* Status Label */}
-      <div style={{ ...labelStyles, color: isDetected ? "#28a745" : "white" }}>
+      <div
+        style={{
+          ...labelStyles,
+          color: isDetected ? "var(--success)" : "var(--accent-soft)",
+        }}
+      >
         {isDetected ? "TARGET LOCKED" : label || "SCANNING..."}
       </div>
 
@@ -134,8 +139,8 @@ export const ARReticle = ({ status, label }: ARReticleProps) => {
             left: 0,
             width: "100%",
             height: "2px",
-            background: "rgba(255,255,255,0.3)",
-            boxShadow: "0 0 4px white",
+            background: "rgba(179, 193, 255, 0.6)", // based on --accent-soft
+            boxShadow: "0 0 4px var(--accent-soft)",
             animation: "scan 2s linear infinite",
           }}
         >

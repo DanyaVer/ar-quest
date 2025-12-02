@@ -8,7 +8,7 @@ import { useApi } from "../../hooks/useApi";
 
 const pageStyles: React.CSSProperties = {
   maxWidth: "700px",
-  margin: "0 auto",
+  margin: "2rem auto",
   textAlign: "center",
 };
 
@@ -19,24 +19,24 @@ const titleStyles: React.CSSProperties = {
 
 const descriptionStyles: React.CSSProperties = {
   fontSize: "1.2rem",
-  color: "#aaa",
+  color: "var(--text-muted)",
   marginBottom: "2rem",
 };
 
 const infoBoxStyles: React.CSSProperties = {
-  backgroundColor: "#1e1e1e",
+  backgroundColor: "var(--bg-panel)",
   padding: "1.5rem",
   borderRadius: "8px",
-  border: "1px solid #444",
+  border: "1px solid var(--accent-soft)",
   marginBottom: "2rem",
 };
 
 const errorStyles: React.CSSProperties = {
-  color: "#dc3545",
-  backgroundColor: "rgba(220, 53, 69, 0.1)",
+  color: "var(--danger)",
+  backgroundColor: "rgba(216, 106, 123, 0.1)",
   padding: "1rem",
   borderRadius: "8px",
-  border: "1px solid #dc3545",
+  border: "1px solid var(--danger)",
 };
 
 export const QuestLandingPage = () => {

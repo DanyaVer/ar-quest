@@ -25,13 +25,13 @@ const overlayStyles: React.CSSProperties = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   width: "clamp(300px, 90%, 500px)",
-  backgroundColor: "rgba(26, 26, 26, 0.95)",
-  border: "2px solid #555",
+  backgroundColor: "var(--bg-panel)",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "12px",
   padding: "2rem",
   textAlign: "center",
-  color: "white",
-  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.5)",
+  color: "var(--text-main)",
+  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)",
   backdropFilter: "blur(10px)",
   zIndex: 20,
   transition: "transform 0.1s ease-in-out",
@@ -54,7 +54,7 @@ const promptStyles: React.CSSProperties = {
 };
 
 const errorTextStyles: React.CSSProperties = {
-  color: "#ff8a8a",
+  color: "var(--danger)",
   marginTop: "1rem",
   fontWeight: "bold",
 };
@@ -152,9 +152,9 @@ export const PuzzleOverlay = ({
               style={{
                 padding: "12px",
                 borderRadius: "8px",
-                border: "1px solid #444",
-                background: "rgba(255,255,255,0.1)",
-                color: "white",
+                border: "1px solid var(--accent-soft)",
+                background: "var(--bg-surface)",
+                color: "var(--text-main)",
                 fontSize: "1rem",
                 cursor: "pointer",
                 textAlign: "left",
@@ -165,7 +165,7 @@ export const PuzzleOverlay = ({
                 style={{
                   fontWeight: "bold",
                   marginRight: "10px",
-                  color: "#1a64d6",
+                  color: "var(--primary)",
                 }}
               >
                 {String.fromCharCode(65 + i)}.
@@ -200,9 +200,9 @@ export const PuzzleOverlay = ({
                   fontSize: "1.5rem",
                   textAlign: "center",
                   borderRadius: "8px",
-                  border: "1px solid #555",
-                  background: "#222",
-                  color: "white",
+                  border: "1px solid var(--accent-soft)",
+                  background: "var(--bg-panel)",
+                  color: "var(--text-main)",
                 }}
                 inputMode="text" // or numeric if code is digits only
               />
@@ -216,7 +216,7 @@ export const PuzzleOverlay = ({
         <div
           style={{
             marginTop: "1.5rem",
-            borderTop: "1px solid #444",
+            borderTop: "1px solid var(--accent-soft)",
             paddingTop: "1rem",
           }}
         >
@@ -225,13 +225,13 @@ export const PuzzleOverlay = ({
             <div
               key={i}
               style={{
-                background: "rgba(255, 193, 7, 0.1)",
-                border: "1px solid rgba(255, 193, 7, 0.3)",
+                background: "rgba(193, 101, 40, 0.08)", // based on --warning
+                border: "1px solid rgba(193, 101, 40, 0.4)",
                 padding: "10px",
                 borderRadius: "8px",
                 marginBottom: "8px",
                 fontSize: "0.9rem",
-                color: "#ffd700",
+                color: "var(--warning)",
                 textAlign: "left",
               }}
             >
@@ -247,7 +247,7 @@ export const PuzzleOverlay = ({
               style={{
                 background: "none",
                 border: "none",
-                color: "#888",
+                color: "var(--text-muted)",
                 cursor: "pointer",
                 fontSize: "0.9rem",
                 display: "flex",
@@ -257,7 +257,7 @@ export const PuzzleOverlay = ({
                 marginTop: "5px",
               }}
             >
-              <Lightbulb size={16} color="#ffd700" />
+              <Lightbulb size={16} color="var(--warning)" />
               {hintsRevealed === 0 ? "Need a hint?" : "Show next hint"}
             </button>
           )}

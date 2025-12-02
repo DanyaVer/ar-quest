@@ -6,7 +6,11 @@ import { QuestForm } from "./components/QuestForm";
 
 const pageStyles: React.CSSProperties = {
   maxWidth: "800px",
-  margin: "0 auto",
+  margin: "2rem auto",
+  padding: "2rem",
+  backgroundColor: "var(--bg-panel)",
+  borderRadius: "12px",
+  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.06)",
 };
 
 export const CreatorPage = () => {

@@ -8,7 +8,7 @@ const headerStyles: React.CSSProperties = {
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
-  borderBottom: "1px solid #333",
+  borderBottom: "1px solid var(--bg-surface)",
 };
 
 const navStyles: React.CSSProperties = {
@@ -17,7 +17,7 @@ const navStyles: React.CSSProperties = {
 };
 
 const logoStyles: React.CSSProperties = {
-  color: "white",
+  color: "var(--text-main)",
   textDecoration: "none",
   fontSize: "1.5rem",
   fontWeight: "bold",

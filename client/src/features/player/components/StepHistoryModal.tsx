@@ -27,14 +27,15 @@ const modalOverlayStyles: React.CSSProperties = {
 const modalContentStyles: React.CSSProperties = {
   width: "100%",
   maxWidth: "600px",
-  height: "85dvh", // Take up most of the screen
-  backgroundColor: "#1a1a1a",
+  height: "85dvh",
+  backgroundColor: "var(--bg-panel)",
   borderTopLeftRadius: "20px",
   borderTopRightRadius: "20px",
   padding: "2rem",
   display: "flex",
   flexDirection: "column",
-  boxShadow: "0 -4px 20px rgba(0,0,0,0.5)",
+  boxShadow: "0 -10px 40px rgba(0,0,0,0.18)",
+  border: "1px solid rgba(0,0,0,0.06)",
   animation: "slideUp 0.3s ease-out",
 };
 
@@ -46,8 +47,8 @@ const scrollContainerStyles: React.CSSProperties = {
 };
 
 const stepCardStyles: React.CSSProperties = {
-  backgroundColor: "#2a2a2a",
-  border: "1px solid #444",
+  backgroundColor: "var(--bg-surface)",
+  border: "1px solid rgba(0,0,0,0.06)",
   borderRadius: "12px",
   padding: "1rem",
   marginBottom: "1rem",
@@ -55,13 +56,13 @@ const stepCardStyles: React.CSSProperties = {
 
 const stepTitleStyles: React.CSSProperties = {
   margin: "0 0 0.5rem 0",
-  color: "#1a64d6", // Brand color
+  color: "var(--primary)",
   fontSize: "1.1rem",
 };
 
 const labelStyles: React.CSSProperties = {
   fontSize: "0.85rem",
-  color: "#888",
+  color: "var(--text-muted)",
   textTransform: "uppercase",
   letterSpacing: "0.5px",
   fontWeight: "bold",
@@ -107,7 +108,7 @@ export const StepHistoryModal = ({
             style={{
               background: "none",
               border: "none",
-              color: "#aaa",
+              color: "var(--text-muted)",
               fontSize: "1.5rem",
               cursor: "pointer",
               padding: "5px",
@@ -120,7 +121,11 @@ export const StepHistoryModal = ({
         <div style={scrollContainerStyles}>
           {completedSteps.length === 0 ? (
             <p
-              style={{ color: "#aaa", textAlign: "center", marginTop: "2rem" }}
+              style={{
+                color: "var(--text-muted)",
+                textAlign: "center",
+                marginTop: "2rem",
+              }}
             >
               Your journey has just begun. Complete steps to see them here.
             </p>
@@ -149,7 +154,7 @@ export const StepHistoryModal = ({
                 )}
 
                 <span style={labelStyles}>Reward / Clue</span>
-                <p style={{ margin: "0.2rem 0", color: "#eee" }}>
+                <p style={{ margin: "0.2rem 0", color: "var(--text-main)" }}>
                   {step.reward.content}
                 </p>
               </div>

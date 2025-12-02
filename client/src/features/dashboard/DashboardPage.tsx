@@ -21,7 +21,7 @@ const gridStyles: React.CSSProperties = {
 
 const cardStyles: React.CSSProperties = {
   backgroundColor: "var(--bg-surface)",
-  border: "1px solid #333",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "12px",
   padding: "1.5rem",
   display: "flex",
@@ -30,12 +30,13 @@ const cardStyles: React.CSSProperties = {
 };
 
 const actionRowStyles: React.CSSProperties = {
+  backgroundColor: "var(--bg-surface)",
+  border: "1px solid var(--accent-soft)",
+  borderRadius: "12px",
+  padding: "1.5rem",
   display: "flex",
-  justifyContent: "space-between",
-  marginTop: "1.5rem",
-  paddingTop: "1rem",
-  borderTop: "1px solid #333",
-  gap: "0.5rem",
+  flexDirection: "column",
+  transition: "transform 0.2s, border-color 0.2s",
 };
 
 export const DashboardPage = () => {
@@ -99,7 +100,7 @@ export const DashboardPage = () => {
             textAlign: "center",
             padding: "4rem",
             color: "var(--text-muted)",
-            border: "2px dashed #333",
+            border: "2px dashed var(--accent-soft)",
             borderRadius: "12px",
             marginTop: "2rem",
           }}
@@ -133,7 +134,11 @@ export const DashboardPage = () => {
               </p>
 
               <div
-                style={{ fontSize: "0.8rem", color: "#666", marginTop: "1rem" }}
+                style={{
+                  fontSize: "0.8rem",
+                  color: "var(--text-muted)",
+                  marginTop: "1rem",
+                }}
               >
                 {quest.steps.length} Steps •{" "}
                 {new Date(quest.createdAt).toLocaleDateString()}

@@ -16,10 +16,10 @@ interface StepEditorProps {
 }
 
 const stepEditorStyles: React.CSSProperties = {
-  backgroundColor: "#1e1e1e",
+  backgroundColor: "var(--bg-panel)",
   padding: "1.5rem",
   borderRadius: "8px",
-  border: "1px solid #444",
+  border: "1px solid var(--accent-soft)",
   marginBottom: "1.5rem",
   textAlign: "left",
   position: "relative",
@@ -29,7 +29,7 @@ const headerStyles: React.CSSProperties = {
   justifyContent: "space-between",
   alignItems: "center",
   marginBottom: "1rem",
-  borderBottom: "1px solid #333",
+  borderBottom: "1px solid var(--accent-soft)",
   paddingBottom: "0.75rem",
 };
 const controlGroupStyles: React.CSSProperties = {
@@ -45,15 +45,15 @@ const labelStyles: React.CSSProperties = {
   display: "block",
   marginBottom: "0.5rem",
   fontWeight: 500,
-  color: "#ccc",
+  color: "var(--text-muted)",
 };
 const selectStyles: React.CSSProperties = {
   width: "100%",
   padding: "10px 14px",
-  backgroundColor: "#2a2a2a",
-  border: "1px solid #444",
+  backgroundColor: "var(--bg-panel)",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "6px",
-  color: "white",
+  color: "var(--text-main)",
   fontSize: "1rem",
   marginBottom: "1rem",
 };
@@ -235,7 +235,12 @@ export const StepEditor = ({
 
         {/* --- WORDLOCK UI --- */}
         {step.task.type === "wordlock" && (
-          <div style={{ paddingLeft: "1rem", borderLeft: "2px solid #333" }}>
+          <div
+            style={{
+              paddingLeft: "1rem",
+              borderLeft: "2px solid var(--accent-soft)",
+            }}
+          >
             <label style={labelStyles}>Question</label>
             <Input
               name="task.prompt"
@@ -256,7 +261,12 @@ export const StepEditor = ({
 
         {/* --- CODE UI --- */}
         {step.task.type === "code" && (
-          <div style={{ paddingLeft: "1rem", borderLeft: "2px solid #333" }}>
+          <div
+            style={{
+              paddingLeft: "1rem",
+              borderLeft: "2px solid var(--accent-soft)",
+            }}
+          >
             <label style={labelStyles}>Prompt</label>
             <Input
               name="task.prompt"
@@ -276,7 +286,7 @@ export const StepEditor = ({
               style={{
                 marginTop: "0.5rem",
                 fontSize: "0.85rem",
-                color: "#888",
+                color: "var(--text-muted)",
               }}
             >
               Code Length: {step.task.codeLength || 0} characters
@@ -286,7 +296,12 @@ export const StepEditor = ({
 
         {/* --- MULTIPLE CHOICE UI --- */}
         {step.task.type === "multiple-choice" && (
-          <div style={{ paddingLeft: "1rem", borderLeft: "2px solid #333" }}>
+          <div
+            style={{
+              paddingLeft: "1rem",
+              borderLeft: "2px solid var(--accent-soft)",
+            }}
+          >
             <label style={labelStyles}>Question</label>
             <Input
               name="task.prompt"
@@ -358,7 +373,11 @@ export const StepEditor = ({
               style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
             >
               <span
-                style={{ color: "#666", fontSize: "0.9rem", width: "20px" }}
+                style={{
+                  color: "var(--text-muted)",
+                  fontSize: "0.9rem",
+                  width: "20px",
+                }}
               >
                 {i + 1}.
               </span>

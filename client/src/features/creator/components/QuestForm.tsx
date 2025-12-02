@@ -31,14 +31,14 @@ const labelStyles: React.CSSProperties = {
 };
 const successMessageStyles: React.CSSProperties = {
   padding: "1rem",
-  backgroundColor: "rgba(40, 167, 69, 0.2)",
+  backgroundColor: "rgba(91, 166, 106, 0.12)", // soft success tint
   border: "1px solid var(--success)",
-  color: "#28a745",
+  color: "var(--success)",
   borderRadius: "8px",
 };
 const errorMessageStyles: React.CSSProperties = {
   padding: "1rem",
-  backgroundColor: "rgba(220, 53, 69, 0.2)",
+  backgroundColor: "rgba(216, 106, 123, 0.12)", // soft danger tint
   border: "1px solid var(--danger)",
   color: "var(--danger)",
   borderRadius: "8px",
@@ -202,7 +202,7 @@ export const QuestForm = ({ initialData }: QuestFormProps) => {
         />
       </fieldset>
 
-      <hr style={{ borderColor: "#333", width: "100%" }} />
+      <hr style={{ borderColor: "var(--accent-soft)", width: "100%" }} />
 
       <QuestSettings settings={settings} onUpdate={setSettings} />
 

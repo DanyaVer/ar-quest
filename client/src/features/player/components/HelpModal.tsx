@@ -25,10 +25,10 @@ const modalOverlayStyles: React.CSSProperties = {
 const modalContentStyles: React.CSSProperties = {
   width: "100%",
   maxWidth: "400px",
-  backgroundColor: "#1a1a1a",
+  backgroundColor: "var(--bg-panel)",
   borderRadius: "20px",
   padding: "2rem",
-  border: "1px solid #444",
+  border: "1px solid var(--accent-soft)",
   textAlign: "center",
   animation: "zoomIn 0.2s ease-out",
 };
@@ -44,8 +44,8 @@ const iconCircleStyles: React.CSSProperties = {
   width: "60px",
   height: "60px",
   borderRadius: "50%",
-  backgroundColor: "rgba(26, 100, 214, 0.2)",
-  color: "#1a64d6",
+  backgroundColor: "rgba(179, 193, 255, 0.25)", // based on --accent-soft
+  color: "var(--accent-soft)",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
@@ -67,7 +67,13 @@ export const HelpModal = ({ isOpen, onClose }: HelpModalProps) => {
             <Scan size={32} />
           </div>
           <h3 style={{ margin: "0 0 0.5rem 0" }}>1. Find & Scan</h3>
-          <p style={{ margin: 0, color: "#aaa", fontSize: "0.9rem" }}>
+          <p
+            style={{
+              margin: 0,
+              color: "var(--text-muted)",
+              fontSize: "0.9rem",
+            }}
+          >
             Look for the object described in the text. Point your camera at it
             to trigger the next step.
           </p>
@@ -78,7 +84,13 @@ export const HelpModal = ({ isOpen, onClose }: HelpModalProps) => {
             <BrainCircuit size={32} />
           </div>
           <h3 style={{ margin: "0 0 0.5rem 0" }}>2. Solve Puzzles</h3>
-          <p style={{ margin: 0, color: "#aaa", fontSize: "0.9rem" }}>
+          <p
+            style={{
+              margin: 0,
+              color: "var(--text-muted)",
+              fontSize: "0.9rem",
+            }}
+          >
             Answer the question or enter the code. Use hints if you get stuck!
           </p>
         </div>
@@ -87,14 +99,20 @@ export const HelpModal = ({ isOpen, onClose }: HelpModalProps) => {
           <div
             style={{
               ...iconCircleStyles,
-              backgroundColor: "rgba(40, 167, 69, 0.2)",
-              color: "#28a745",
+              backgroundColor: "rgba(91, 166, 106, 0.2)", // based on --success
+              color: "var(--success)",
             }}
           >
             <Trophy size={32} />
           </div>
           <h3 style={{ margin: "0 0 0.5rem 0" }}>3. Complete the Quest</h3>
-          <p style={{ margin: 0, color: "#aaa", fontSize: "0.9rem" }}>
+          <p
+            style={{
+              margin: 0,
+              color: "var(--text-muted)",
+              fontSize: "0.9rem",
+            }}
+          >
             Finish all steps to unlock the victory screen.
           </p>
         </div>

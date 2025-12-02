@@ -25,8 +25,8 @@ const pageStyles: React.CSSProperties = {
 };
 
 const cardStyles: React.CSSProperties = {
-  backgroundColor: "#2a2a2a",
-  border: "1px solid #444",
+  backgroundColor: "var(--bg-surface)",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "12px",
   padding: "1.5rem",
   marginBottom: "1rem",
@@ -149,7 +149,7 @@ export const ActiveSessionsPage = () => {
       </div>
 
       {sessions?.length === 0 ? (
-        <p style={{ textAlign: "center", color: "#888" }}>
+        <p style={{ textAlign: "center", color: "var(--text-muted)" }}>
           No active games found.
         </p>
       ) : (
@@ -162,10 +162,10 @@ export const ActiveSessionsPage = () => {
           return (
             <div key={session._id} style={cardStyles}>
               <div style={infoStyles}>
-                <h3 style={{ margin: "0 0 0.5rem 0", color: "#1a64d6" }}>
+                <h3 style={{ margin: "0 0 0.5rem 0", color: "var(--primary)" }}>
                   {questTitle}
                 </h3>
-                <div style={{ fontSize: "0.9rem", color: "#ccc" }}>
+                <div style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
                   <p style={{ margin: 0 }}>
                     <strong>Status:</strong>{" "}
                     {isComplete
@@ -185,7 +185,13 @@ export const ActiveSessionsPage = () => {
                     Running for: {getDuration(session.createdAt)}
                   </p>
 
-                  <p style={{ margin: 0, fontSize: "0.8rem", color: "#888" }}>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: "0.8rem",
+                      color: "var(--text-muted)",
+                    }}
+                  >
                     Last Update: {lastActive} • ID: {session._id.slice(-6)}
                   </p>
                 </div>

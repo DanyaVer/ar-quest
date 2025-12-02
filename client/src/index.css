@@ -37,8 +37,8 @@
   --primary: #f48da2; /* main CTA pink */
   --primary-hover: #e06b93; /* slightly darker pink on hover */
 
-  --secondary: #a7dcd7; /* aqua secondary */
-  --secondary-hover: #8fc7c1; /* darker aqua hover */
+  --secondary: #58d0c4; /* aqua secondary */
+  --secondary-hover: #7bc9c1; /* darker aqua hover */
 
   /* backgrounds */
   --bg-dark: #f2e8dd; /* main page background (pastel cream) */
@@ -53,7 +53,7 @@
   --accent-soft: #b3c1ff; /* for tags, badges, subtle highlights */
   --success: #5ba66a; /* softened green to match palette */
   --danger: #d86a7b; /* muted “error” in pink family */
-  --warning: #c16528; /* your warm fall orange */
+  --warning: #c16528; /* warm fall orange */
 
   /* --- GLOBAL SETTINGS --- */
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;

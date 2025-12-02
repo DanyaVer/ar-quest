@@ -14,7 +14,7 @@ const containerStyles: React.CSSProperties = {
   left: 0,
   width: "100%",
   height: "100dvh",
-  backgroundColor: "#000",
+  backgroundColor: "var(--bg-dark)",
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -24,7 +24,7 @@ const containerStyles: React.CSSProperties = {
   textAlign: "center",
   // A subtle gradient background
   backgroundImage:
-    "radial-gradient(circle at center, #1a2a3a 0%, #050505 100%)",
+    "radial-gradient(circle at center, var(--bg-panel) 0%, var(--bg-dark) 100%)",
 };
 
 const contentStyles: React.CSSProperties = {
@@ -37,7 +37,7 @@ const titleStyles: React.CSSProperties = {
   fontSize: "2.5rem",
   marginBottom: "1.5rem",
   fontWeight: 800,
-  background: "linear-gradient(45deg, #1a64d6, #00d2ff)",
+  background: "linear-gradient(45deg, var(--primary), var(--secondary))",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
   lineHeight: 1.2,
@@ -46,7 +46,7 @@ const titleStyles: React.CSSProperties = {
 const descStyles: React.CSSProperties = {
   fontSize: "1.1rem",
   lineHeight: 1.6,
-  color: "#ddd",
+  color: "var(--text-main)",
   marginBottom: "3rem",
 };
 
@@ -74,7 +74,13 @@ export const PlayerStartScreen = ({
           Start Adventure
         </Button>
 
-        <p style={{ marginTop: "1rem", color: "#666", fontSize: "0.8rem" }}>
+        <p
+          style={{
+            marginTop: "1rem",
+            color: "var(--text-muted)",
+            fontSize: "0.8rem",
+          }}
+        >
           *Requires Camera Access
         </p>
       </div>

@@ -13,7 +13,7 @@ const containerStyles: React.CSSProperties = {
   left: 0,
   width: "100%",
   height: "100dvh",
-  backgroundColor: "#000",
+  backgroundColor: "var(--bg-dark)",
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -21,32 +21,33 @@ const containerStyles: React.CSSProperties = {
   zIndex: 100,
   padding: "2rem",
   textAlign: "center",
-  backgroundImage: "radial-gradient(circle at center, #1a2a3a 0%, #000 100%)",
+  backgroundImage:
+    "radial-gradient(circle at center, var(--bg-surface) 0%, var(--bg-dark) 100%)",
 };
 
 const cardStyles: React.CSSProperties = {
-  backgroundColor: "rgba(255, 255, 255, 0.05)",
-  border: "1px solid rgba(255, 255, 255, 0.1)",
+  backgroundColor: "var(--bg-panel)",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "20px",
   padding: "2.5rem",
   width: "100%",
   maxWidth: "400px",
   backdropFilter: "blur(10px)",
-  boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
+  boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
   animation: "fadeInUp 0.8s ease-out",
 };
 
 const titleStyles: React.CSSProperties = {
   fontSize: "2rem",
   margin: "0 0 0.5rem 0",
-  background: "linear-gradient(45deg, #FFD700, #FFA500)",
+  background: "linear-gradient(45deg, var(--primary), var(--secondary))",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
   fontWeight: "bold",
 };
 
 const subTitleStyles: React.CSSProperties = {
-  color: "#aaa",
+  color: "var(--text-muted)",
   marginTop: 0,
   fontSize: "1rem",
   textTransform: "uppercase",
@@ -56,7 +57,7 @@ const subTitleStyles: React.CSSProperties = {
 const statStyles: React.CSSProperties = {
   margin: "2rem 0",
   fontSize: "1.2rem",
-  color: "#fff",
+  color: "var(--text-main)",
 };
 
 export const QuestCompletion = ({
@@ -96,19 +97,27 @@ export const QuestCompletion = ({
           style={{
             width: "100%",
             height: "1px",
-            background: "#333",
+            background: "var(--accent-soft)",
             margin: "1.5rem 0",
           }}
         />
 
-        <h3 style={{ color: "white", margin: "0 0 1rem 0" }}>{questTitle}</h3>
+        <h3 style={{ color: "var(--text-main)", margin: "0 0 1rem 0" }}>
+          {questTitle}
+        </h3>
 
         <div style={statStyles}>
           You conquered all <strong>{totalSteps}</strong> steps.
         </div>
 
         {/* Render Custom Outro Text */}
-        <p style={{ color: "#ccc", marginBottom: "2rem", lineHeight: 1.5 }}>
+        <p
+          style={{
+            color: "var(--text-muted)",
+            marginBottom: "2rem",
+            lineHeight: 1.5,
+          }}
+        >
           {outroText || "You have successfully conquered all steps."}
         </p>
 

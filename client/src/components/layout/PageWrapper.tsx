@@ -1,15 +1,17 @@
-import React from 'react';
-import { Header } from './Header';
+import React from "react";
+import { Header } from "./Header";
 
 const wrapperStyles: React.CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  minHeight: '100vh',
+  display: "flex",
+  flexDirection: "column",
+  minHeight: "100vh",
+  backgroundColor: "var(--bg-dark)",
+  color: "var(--text-main)",
 };
 
 const mainStyles: React.CSSProperties = {
   flex: 1,
-  padding: '2rem',
+  padding: "2rem",
 };
 
 interface PageWrapperProps {

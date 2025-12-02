@@ -6,13 +6,6 @@ import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { QuestLandingPage } from "../features/landing/QuestLandingPage";
 import { PlayerPage } from "../features/player/PlayerPage";
 
-const HomePage = () => (
-  <div>
-    <h1>Welcome to AR-Quest</h1>
-    <p>Create or play an augmented reality quest.</p>
-  </div>
-);
-
 export const AppRouter = () => {
   return (
     <Routes>

@@ -13,9 +13,9 @@ export type UploadState =
 const containerStyles: React.CSSProperties = {
   position: "relative",
   padding: "15px",
-  border: "1px solid #444",
+  border: "1px solid var(--accent-soft)",
   borderRadius: "8px",
-  backgroundColor: "#2a2a2a",
+  backgroundColor: "var(--bg-panel)",
   display: "flex",
   alignItems: "center",
   gap: "1rem",
@@ -85,18 +85,20 @@ export const AudioUploader = ({
           <>
             <div
               style={{
-                background: "#333",
+                background: "var(--bg-surface)",
                 padding: "10px",
                 borderRadius: "50%",
               }}
             >
-              <Music size={24} color="#aaa" />
+              <Music size={24} color="var(--text-muted)" />
             </div>
             <div style={{ flex: 1 }}>
               <p style={{ margin: 0, fontWeight: 500 }}>
                 Upload Background Music
               </p>
-              <small style={{ color: "#888" }}>MP3 or WAV recommended</small>
+              <small style={{ color: "var(--text-muted)" }}>
+                MP3 or WAV recommended
+              </small>
             </div>
             <Button
               variant="secondary"
@@ -119,22 +121,24 @@ export const AudioUploader = ({
           <>
             <div
               style={{
-                background: "rgba(40, 167, 69, 0.2)",
+                background: "rgba(91, 166, 106, 0.15)",
                 padding: "10px",
                 borderRadius: "50%",
               }}
             >
-              <FileAudio size={24} color="#28a745" />
+              <FileAudio size={24} color="var(--success)" />
             </div>
             <div style={{ flex: 1, overflow: "hidden" }}>
-              <p style={{ margin: 0, fontWeight: 500, color: "#28a745" }}>
+              <p
+                style={{ margin: 0, fontWeight: 500, color: "var(--success)" }}
+              >
                 Music Ready
               </p>
               <p
                 style={{
                   margin: 0,
                   fontSize: "0.8rem",
-                  color: "#aaa",
+                  color: "var(--text-muted)",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -154,8 +158,10 @@ export const AudioUploader = ({
       case "error":
         return (
           <>
-            <AlertCircle size={24} color="#dc3545" />
-            <span style={{ flex: 1, color: "#dc3545" }}>{state.message}</span>
+            <AlertCircle size={24} color="var(--danger)" />
+            <span style={{ flex: 1, color: "var(--danger)" }}>
+              {state.message}
+            </span>
             <Button
               variant="ghost"
               onClick={() => setState({ status: "idle" })}

@@ -10,14 +10,15 @@ const timerStyles: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "6px",
-  background: "rgba(0, 0, 0, 0.6)",
-  border: "1px solid rgba(255, 255, 255, 0.3)",
-  borderRadius: "20px",
+  backgroundColor: "var(--bg-panel)",
+  border: "1px solid var(--accent-soft)",
+  borderRadius: "999px",
   padding: "6px 12px",
-  color: "white",
-  fontWeight: "bold",
+  color: "var(--text-main)",
+  fontWeight: 500,
   fontSize: "0.9rem",
-  backdropFilter: "blur(4px)",
+  boxShadow: "0 6px 18px rgba(0,0,0,0.12)",
+  backdropFilter: "blur(6px)",
   fontVariantNumeric: "tabular-nums", // Prevents jitter by making numbers same width
 };
 

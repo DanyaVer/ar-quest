@@ -10,10 +10,10 @@ interface QuestSettingsProps {
 }
 
 const containerStyles: React.CSSProperties = {
-  backgroundColor: "#1e1e1e",
+  backgroundColor: "var(--bg-panel)",
   padding: "1.5rem",
   borderRadius: "8px",
-  border: "1px solid #444",
+  border: "1px solid var(--accent-soft)",
   marginBottom: "1.5rem",
 };
 
@@ -21,17 +21,17 @@ const labelStyles: React.CSSProperties = {
   display: "block",
   marginBottom: "0.5rem",
   fontWeight: 500,
-  color: "#ccc",
+  color: "var(--text-muted)",
   marginTop: "1rem",
 };
 
 const sectionTitleStyles: React.CSSProperties = {
   marginTop: 0,
   marginBottom: "1rem",
-  borderBottom: "1px solid #333",
+  borderBottom: "1px solid var(--accent-soft)",
   paddingBottom: "0.5rem",
   fontSize: "1.1rem",
-  color: "#fff",
+  color: "var(--text-main)",
 };
 
 export const QuestSettings = ({ settings, onUpdate }: QuestSettingsProps) => {
