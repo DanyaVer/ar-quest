@@ -14,6 +14,15 @@
 
     <title>AR Quest</title>
 
+    <!-- three + mindar as ES modules (IMPORTANT FOR IMPORTING MindARThree later) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
     <!-- load THREE and MindAR as ES modules from CDN and expose to window -->
     <script type="module">
       // three: use a module build
@@ -28,31 +37,6 @@
     </script>
     <!-- 3) image compiler (adds window.MINDAR + window.MINDAR.Compiler) -->
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-compiler.prod.js"></script>
-
-    <!-- <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image-three.prod.js"></script> -->
-    <!-- <script type="module">
-      import * as MINDAR from "https://unpkg.com/mind-ar/dist/mindar-image-three.prod.js";
-      // expose it globally so React (non-module scripts) can use it
-      window.MINDAR = MINDAR;
-    </script> -->
-
-    <!-- three + mindar as ES modules -->
-    <!-- <script type="importmap">
-      {
-        "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
-          "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
-        }
-      }
-    </script>
-
-    <script type="module">
-      import { MindARThree } from "mindar-image-three";
-      // make it global so your TS/React code can do `new MindARThree(...)`
-      window.MindARThree = MindARThree;
-    </script> -->
   </head>
   <body>
     <div id="root"></div>
