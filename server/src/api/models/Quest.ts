@@ -78,11 +78,7 @@ const TaskSchema: Schema = new Schema(
     solution: {
       type: String,
       required: function (this: any) {
-        return (
-          this.type === "wordlock" ||
-          this.type === "multiple-choice" ||
-          this.type === "code"
-        );
+        return this.type === "wordlock" || this.type === "code";
       },
     },
     options: [
