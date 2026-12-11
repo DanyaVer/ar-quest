@@ -1,70 +1,53 @@
-# AR-Quest: Web-Based Augmented Reality Quest Builder
+# AR-Quest
 
-AR-Quest is a full-stack web application that allows users to create and play simple, marker-based augmented reality quests directly in a mobile browser. This project is built as a Progressive Web App (PWA) for a native-like feel and home-screen installation.
+**A mobile-first augmented-reality quest builder with real-time multiplayer.**
 
-## Features
+AR-Quest is an independent full-stack project for creating and playing image-triggered quests in a mobile browser. Players find AR targets, solve puzzles, and progress through shared sessions; completing a step can unlock it for everyone in the session.
 
-- **Quest Creator:** An intuitive, form-based editor to build multi-step quests.
-- **Dynamic Steps:** Add, edit, and delete quest steps, each with its own AR trigger and puzzle.
-- **AR Player:** A mobile-first player that uses the device's camera to detect image targets.
-- **Wordlock Puzzles:** Simple text-based puzzles that are triggered upon target detection.
-- **Real-time Sync:** Multi-player sessions are synchronized in real-time using WebSockets. If one player solves a step, it unlocks for everyone in the session.
-- **PWA Ready:** Installable on mobile devices for a fullscreen, immersive experience.
+## What it does
 
-## Tech Stack
+- **Quest creation:** Build multi-step quests with image targets and puzzles.
+- **Browser-based AR:** Detect image targets using the device camera and MindAR.
+- **Multiplayer synchronization:** Share quest progress between players via Socket.IO.
+- **Installable experience:** Use the client as a progressive web app (PWA).
 
-This project is a monorepo containing a separate client and server.
+## Engineering highlights
 
-- **Frontend (Client):**
+The project combines image tracking in the browser with a separate API and real-time event layer. The client and server are organized as a monorepo, with MongoDB for application data and Socket.IO for session updates.
 
-  - **Framework:** React with TypeScript (Vite)
-  - **AR Engine:** MindAR.js
-  - **Routing:** React Router
-  - **API Communication:** Axios
-  - **Real-time:** Socket.IO Client
+**Built independently.**
 
-- **Backend (Server):**
-  - **Framework:** Node.js with Express and TypeScript
-  - **Database:** MongoDB (with Mongoose)
-  - **Real-time:** Socket.IO
+## Stack
 
-## Getting Started
+| Client | Server |
+| --- | --- |
+| React, TypeScript, Vite | Node.js, Express, TypeScript |
+| MindAR, React Router | MongoDB, Mongoose |
+| Socket.IO client | Socket.IO |
 
-### Prerequisites
+## Run locally
 
-- Node.js (v18 or later recommended)
-- npm
-- A MongoDB Atlas account (or a local MongoDB instance)
+**Prerequisites:** Node.js (use a version compatible with Vite 7, such as Node.js 22 or newer), npm, and access to a MongoDB database.
 
-### Installation & Setup
+```bash
+git clone https://github.com/DanyaVer/ar-quest.git
+cd ar-quest
+npm run install:all
+cp server/.env.example server/.env
+```
 
-1.  **Clone the Repository:**
+Edit `server/.env` to set your MongoDB connection. The provided example also includes Cloudinary configuration fields, which may be required for media-upload features. Do not commit credentials.
 
-    ```bash
-    git clone https://your-repository-url/ar-quest.git
-    cd ar-quest
-    ```
-
-2.  **Install Dependencies:**
-    This command will install dependencies for the root, client, and server workspaces.
-
-    ```bash
-    npm run install:all
-    ```
-
-3.  **Configure Environment Variables:**
-    - Navigate to the `server/` directory.
-    - Create a `.env` file by copying the example: `cp .env.example .env`
-    - Edit the `.env` file and add your MongoDB connection string:
-      ```
-      MONGO_URI=your_mongodb_connection_string
-      PORT=5001
-      ```
-
-### Running the Application
-
-To run both the client and server concurrently in development mode, run the following command from the **root directory**:
+Start the client and server together:
 
 ```bash
 npm run dev
 ```
+
+The Vite development server normally runs at `http://localhost:5173`, with `/api` proxied to `http://localhost:5001`. Camera-based AR typically requires a compatible browser and camera permission; HTTPS may be required when testing outside localhost.
+
+> These instructions follow the repository's existing scripts and configuration. The project has not been independently validated on a clean machine.
+
+## Source
+
+[GitHub repository](https://github.com/DanyaVer/ar-quest)
